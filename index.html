@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Adhy & Nihal 💖</title>
+
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      font-family: "Comic Sans MS", cursive, sans-serif;
+      background: linear-gradient(to bottom right, #ff4d6d, #ff85a1, #ffc2d1);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+
+    /* Floating hearts background */
+    .heart {
+      position: absolute;
+      font-size: 22px;
+      opacity: 0.8;
+      animation: float 7s linear infinite;
+    }
+
+    @keyframes float {
+      0% {
+        transform: translateY(100vh) scale(0.7);
+        opacity: 1;
+      }
+      100% {
+        transform: translateY(-10vh) scale(1.4);
+        opacity: 0;
+      }
+    }
+
+    /* Main box */
+    .container {
+      position: relative;
+      z-index: 10;
+      background: rgba(255, 255, 255, 0.85);
+      padding: 35px;
+      border-radius: 25px;
+      box-shadow: 0px 8px 25px rgba(0,0,0,0.3);
+      width: 90%;
+      max-width: 500px;
+      border: 4px solid #ff0054;
+      animation: fadeIn 1s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.8); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    h1 {
+      font-size: 28px;
+      color: #ff0054;
+      margin-bottom: 15px;
+      text-shadow: 2px 2px 6px rgba(255,0,80,0.3);
+    }
+
+    p {
+      font-size: 17px;
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    .btn {
+      padding: 12px 28px;
+      font-size: 18px;
+      font-weight: bold;
+      border: none;
+      border-radius: 30px;
+      cursor: pointer;
+      margin: 10px;
+      transition: 0.2s;
+    }
+
+    .btn:hover {
+      transform: scale(1.08);
+    }
+
+    .adhy {
+      background: #ff0054;
+      color: white;
+      box-shadow: 0px 4px 12px rgba(255,0,80,0.4);
+    }
+
+    .nihal {
+      background: #6a00ff;
+      color: white;
+      box-shadow: 0px 4px 12px rgba(100,0,255,0.4);
+    }
+
+    .both {
+      background: #00c853;
+      color: white;
+      box-shadow: 0px 4px 12px rgba(0,200,80,0.4);
+      display: none;
+      animation: pop 0.5s ease;
+    }
+
+    @keyframes pop {
+      0% { transform: scale(0.5); opacity: 0; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    /* Popup */
+    .popup {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.6);
+      justify-content: center;
+      align-items: center;
+      z-index: 50;
+    }
+
+    .popup-box {
+      background: white;
+      padding: 30px;
+      border-radius: 20px;
+      width: 85%;
+      max-width: 400px;
+      border: 4px solid #ff0054;
+      box-shadow: 0px 8px 25px rgba(0,0,0,0.4);
+      animation: pop 0.4s ease;
+    }
+
+    .popup-box h2 {
+      margin: 0;
+      font-size: 22px;
+      color: #ff0054;
+    }
+
+    .popup-box p {
+      font-size: 16px;
+      margin-top: 12px;
+      color: #333;
+    }
+
+    .close-btn {
+      margin-top: 15px;
+      padding: 10px 20px;
+      border: none;
+      border-radius: 25px;
+      background: #ff0054;
+      color: white;
+      font-size: 15px;
+      cursor: pointer;
+    }
+
+    .close-btn:hover {
+      background: #ff2e63;
+    }
+
+    /* Photo section */
+    .photos {
+      display: none;
+      margin-top: 20px;
+      animation: fadeIn 1s ease;
+    }
+
+    .photo-grid {
+      display: flex;
+      justify-content: center;
+      gap: 15px;
+      margin-top: 15px;
+      flex-wrap: wrap;
+    }
+
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 10px;
+      width: 180px;
+      box-shadow: 0px 4px 12px rgba(0,0,0,0.25);
+      border: 3px solid #ff85a1;
+      animation: floatCard 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes floatCard {
+      from { transform: translateY(0px); }
+      to { transform: translateY(-8px); }
+    }
+
+    .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 15px;
+    }
+
+    .card h3 {
+      margin: 10px 0 5px 0;
+      color: #ff0054;
+    }
+
+  </style>
+</head>
+
+<body>
+
+  <script>
+    // Create floating hearts
+    for (let i = 0; i < 35; i++) {
+      let heart = document.createElement("div");
+      heart.className = "heart";
+      heart.innerHTML = "💖";
+      heart.style.left = Math.random() * 100 + "vw";
+      heart.style.animationDuration = (Math.random() * 5 + 4) + "s";
+      heart.style.fontSize = (Math.random() * 20 + 15) + "px";
+      document.body.appendChild(heart);
+    }
+  </script>
+
+  <div class="container">
+    <h1>Who do you want to see? 💕</h1>
+    <p>Choose one to show their photos 😍</p>
+
+    <button class="btn adhy" onclick="showPopup()">Adhy 💖</button>
+    <button class="btn nihal" onclick="showPopup()">Nihal 💜</button>
+
+    <button class="btn both" id="bothBtn" onclick="showPhotos()">Adhy + Nihal 💞</button>
+
+    <!-- Photos Section -->
+    <div class="photos" id="photos">
+      <h2 style="color:#ff0054;">Here they are 😘💖</h2>
+
+      <div class="photo-grid">
+        <div class="card">
+          <img src="adhy.jpg" alt="Adhy">
+          <h3>Adhy 💖</h3>
+        </div>
+
+        <div class="card">
+          <img src="nihal.jpg" alt="Nihal">
+          <h3>Nihal 💜</h3>
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Popup -->
+  <div class="popup" id="popup">
+    <div class="popup-box">
+      <h2>Oops 😅💘</h2>
+      <p>You can't choose one... click both! 💞</p>
+      <button class="close-btn" onclick="closePopup()">OK 😘</button>
+    </div>
+  </div>
+
+  <script>
+    function showPopup() {
+      document.getElementById("popup").style.display = "flex";
+    }
+
+    function closePopup() {
+      document.getElementById("popup").style.display = "none";
+      document.getElementById("bothBtn").style.display = "inline-block";
+    }
+
+    function showPhotos() {
+      document.getElementById("photos").style.display = "block";
+      document.getElementById("bothBtn").innerHTML = "Adhy + Nihal Forever 💞";
+    }
+  </script>
+
+</body>
+</html>
